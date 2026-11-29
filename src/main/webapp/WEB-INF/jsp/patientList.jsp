@@ -27,18 +27,19 @@
                     </tr>
                     <c:forEach var="patient" items="${patients}">
                         <tr>
-                            <td>${patient.nom}</td>
-                            <td>${patient.prenom}</td>
-                            <td>${patient.dateDeNaissance}</td>
-                            <td>${patient.lieuDeNaissance}</td>
-                            <td>${patient.sexe.libelle}</td>
-                            <td>${patient.nationalite}</td>
-                            <td>${patient.telephone}</td>
-                            <td>${patient.adresse}</td>
+                                <td><a href="${pageContext.request.contextPath}/fichePatient?id=${patient.id}"> ${patient.nom}</a></td> 
+                                <td>${patient.prenom}</td>
+                                <td>${patient.dateDeNaissance}</td>
+                                <td>${patient.lieuDeNaissance}</td>
+                                <td>${patient.sexe.libelle}</td>
+                                <td>${patient.nationalite}</td>
+                                <td>${patient.telephone}</td>
+                                <td>${patient.adresse}</td>
                             <td>
                                 <a class="btn btn-edit" href="${pageContext.request.contextPath}/editPatient?id=${patient.id}">Edit</a>
                                 <a class="btn btn-delete" href="${pageContext.request.contextPath}/deletePatient?id=${patient.id}">Delete</a>
                             </td>
+
                         </tr>
                     </c:forEach>
                 </table>

@@ -166,7 +166,7 @@ td:last-child {
     white-space: nowrap;
 }
 
-td:last-child .btn + .btn {
+td:last-child .btn+.btn {
     margin-left: 6px;
 }
 
@@ -224,8 +224,8 @@ select:focus {
     box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
 
-form > .btn,
-form > input[type="submit"] {
+form>.btn,
+form>input[type="submit"] {
     grid-column: 1 / -1;
     justify-self: start;
     margin-top: 4px;
@@ -317,5 +317,19 @@ form > input[type="submit"] {
         border-bottom: none;
         padding-top: 12px;
         justify-content: flex-end;
+    }
+
+    .fiche-details {
+        max-width: 680px;
+        display: grid;
+        gap: 10px;
+        background-color: var(--bg-subtle);
+        padding: 20px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--border-color);
+    }
+
+    .fiche-details p {
+        font-size: 0.94rem;
     }
 }

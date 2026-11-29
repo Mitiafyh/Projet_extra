@@ -13,6 +13,7 @@ import Service.PatientService;
 import Service.SexeService;
 import Utils.ModelAndView;
 import annotation.UrlMapping;
+import annotation.WebAPI;
 
 @Controller
 public class PatientController {
@@ -84,5 +85,23 @@ public class PatientController {
         }
         return new ModelAndView("redirect:/editPatient?id=" + targetId + "&erreur=Erreur+lors+de+la+modification");
     }
-    
+
+    @UrlMapping (value = "/fichePatient", method = "GET")
+    public ModelAndView fichePatient(ApplicationContext springContext, int id){
+        ApplicationContext context = (ApplicationContext) springContext;
+        PatientService patientService = context.getBean(PatientService.class);
+        Patient patient = patientService.getPatientById(id);
+        ModelAndView mv = new ModelAndView("fichePatient");
+        mv.addItem("patient", patient);
+        return mv;
+    }
+
+    @WebAPI
+    @UrlMapping(value = "/allPatient", method = "GET")
+    public List<Patient> allPatient(ApplicationContext springContext){
+        ApplicationContext context = (ApplicationContext) springContext;
+        PatientService patientService = context.getBean(PatientService.class);
+        List<Patient> patients = patientService.getAllPatient();
+        return patients;
+    }
 }
