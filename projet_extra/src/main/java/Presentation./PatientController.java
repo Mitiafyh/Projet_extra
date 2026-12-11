@@ -14,6 +14,7 @@ import Service.SexeService;
 import Utils.ModelAndView;
 import annotation.UrlMapping;
 import annotation.WebAPI;
+import Utils.RabbitMqProducer;
 
 @Controller
 public class PatientController {
@@ -45,6 +46,11 @@ public class PatientController {
         ModelAndView mv = new ModelAndView("patientForm");
         int id = patientService.save(patient);
         if(id > 0){
+            try {
+                RabbitMqProducer.publishPatientCreated(id);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             mv.addItem("message", "Patient enregistré avec succès");
         }else{
             mv.addItem("erreur", "Erreur lors de l'enregistrement du patient");
