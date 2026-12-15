@@ -14,6 +14,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name = "ordonance")
@@ -24,11 +25,12 @@ public class Ordonance {
     @Column(name = "id")
     private int id;
 
+    @JsonIgnore
     @OneToOne
     @JoinColumn(name = "idConsultation", nullable = false)
     private Consultation consultation;
 
-    @OneToMany(mappedBy = "ordonance", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "ordonance", cascade = CascadeType.ALL,fetch = FetchType.EAGER)
     private List<OrdonanceFille> lignes = new ArrayList<>();
 
     

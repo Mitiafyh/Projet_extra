@@ -254,6 +254,122 @@ form>input[type="submit"] {
     border: 1px solid var(--error-border);
 }
 
+/* Formulaire de consultation */
+.consultation-container {
+    max-width: 920px;
+}
+
+.consultation-title {
+    margin-bottom: 24px;
+}
+
+.consultation-form {
+    max-width: none;
+    grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.consultation-form>br {
+    display: none;
+}
+
+.consultation-form>label {
+    font-size: 0.92rem;
+}
+
+.consultation-form input[type="datetime-local"],
+.consultation-form input[type="number"],
+.consultation-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    font: inherit;
+    transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.consultation-form input[type="datetime-local"]:focus,
+.consultation-form input[type="number"]:focus,
+.consultation-form select:focus {
+    outline: none;
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.consultation-form>h3 {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 1.05rem;
+}
+
+.consultation-form>#btnPrescrire {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 10px;
+}
+
+.consultation-form>#ordonnance-section {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+}
+
+.consultation-form>#ordonnance-section[style*="display: none"] {
+    display: none !important;
+}
+
+#ordonnance-section h3 {
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+#lignes-ordonnance {
+    display: grid;
+    gap: 12px;
+}
+
+.ligne-ordonnance {
+    display: grid;
+    grid-template-columns: minmax(170px, 1.6fr) repeat(3, minmax(80px, 1fr)) minmax(110px, 1.2fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+}
+
+.btn-supprimer {
+    background-color: var(--danger-bg);
+}
+
+.btn-supprimer:hover {
+    background-color: var(--danger-hover);
+    box-shadow: none;
+}
+
+#ordonnance-section>#btnAjouterLigne,
+.consultation-form>button[type="submit"] {
+    justify-self: start;
+}
+
+.consultation-container>.msg-success,
+.consultation-container>.msg-error {
+    max-width: none;
+}
+
 /* Tablette et petit écran : passage du tableau en mode cartes */
 @media (max-width: 820px) {
     body {
@@ -331,5 +447,48 @@ form>input[type="submit"] {
 
     .fiche-details p {
         font-size: 0.94rem;
+    }
+
+    .consultation-form {
+        grid-template-columns: minmax(120px, 0.8fr) minmax(0, 1.2fr);
+        gap: 12px;
+    }
+
+    .ligne-ordonnance {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ligne-ordonnance select,
+    .ligne-ordonnance .btn-supprimer {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .consultation-form {
+        grid-template-columns: 1fr;
+    }
+
+    .consultation-form>label,
+    .consultation-form>input,
+    .consultation-form>select {
+        grid-column: 1;
+    }
+
+    .consultation-form>label {
+        margin-top: 4px;
+    }
+
+    .consultation-form>#ordonnance-section {
+        padding: 12px;
+    }
+
+    .ligne-ordonnance {
+        grid-template-columns: 1fr;
+    }
+
+    .ligne-ordonnance select,
+    .ligne-ordonnance .btn-supprimer {
+        grid-column: 1;
     }
 }

@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.OneToOne;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.JoinColumn;
 
 @Entity
@@ -30,15 +31,16 @@ public class Parametre {
     @Column(name = "pulsation")
     private int pulsation;
 
+    @JsonIgnore
     @OneToOne
     @JoinColumn(name = "idConsultation")
     private Consultation consultation;
-    
 
     public Parametre() {
     }
 
-    public Parametre(int id, double poids, double temperature, double tension, int pulsation, Consultation consultation) {
+    public Parametre(int id, double poids, double temperature, double tension, int pulsation,
+            Consultation consultation) {
         this.id = id;
         this.poids = poids;
         this.temperature = temperature;

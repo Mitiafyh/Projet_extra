@@ -93,4 +93,26 @@ public class Consultation {
         this.daty = daty;
     }
 
+    public Parametre getParametre() {
+        return parametre;
+    }
+
+    public void setParametre(Parametre parametre) {
+        this.parametre = parametre;
+        if (parametre != null && parametre.getConsultation() != this) {
+            parametre.setConsultation(this);
+        }
+    }
+
+    public Ordonance getOrdonance() {
+        return ordonance;
+    }
+
+    public void setOrdonance(Ordonance ordonance) {
+        this.ordonance = ordonance;
+        if (ordonance != null && ordonance.getConsultation() != this) {
+            ordonance.setConsultation(this);
+        }
+    }
+
 }
