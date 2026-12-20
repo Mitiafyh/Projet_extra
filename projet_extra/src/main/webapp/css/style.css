@@ -278,6 +278,24 @@ form>input[type="submit"] {
     font-size: 0.92rem;
 }
 
+/* Tension : 2 valeurs côte à côte dans la colonne droite */
+.tension-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.tension-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.tension-item label {
+    font-size: 0.82rem;
+}
+
 .consultation-form input[type="datetime-local"],
 .consultation-form input[type="number"],
 .consultation-form select {
@@ -477,6 +495,10 @@ form>input[type="submit"] {
 
     .consultation-form>label {
         margin-top: 4px;
+    }
+
+    .tension-row {
+        grid-template-columns: 1fr;
     }
 
     .consultation-form>#ordonnance-section {

@@ -39,7 +39,7 @@ public class ConsultationService {
     public Consultation save(Consultation consultation, Parametre parametre, List<OrdonanceFille> ordonanceFilles) {
         consultation.setOrdonance(null);
         consultation.setParametre(null);
-        Consultation savedConsultation = consultationRepository.saveAndFlush(consultation);
+        Consultation savedConsultation = consultationRepository.save(consultation);
 
         if (parametre != null) {
             parametre.setConsultation(savedConsultation);

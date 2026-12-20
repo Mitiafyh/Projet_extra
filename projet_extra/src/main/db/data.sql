@@ -1,4 +1,4 @@
--- Active: 1797011735033@@127.0.0.1@3306@sante
+-- Active: 1797756961204@@127.0.0.1@3306@sante
 
 insert into sexe (libelle) values ('M'), ('F');
 INSERT INTO patients (nom, prenom, dateDeNaissance, lieuDeNaissance, idSexe, nationalite, telephone, adresse)

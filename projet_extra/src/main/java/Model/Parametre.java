@@ -25,8 +25,11 @@ public class Parametre {
     @Column(name = "temperature")
     private double temperature;
 
-    @Column(name = "tension")
-    private double tension;
+    @Column(name = "tension_val1")
+    private double tension_val1;
+
+     @Column(name = "tension_val2")
+    private double tension_val2;
 
     @Column(name = "pulsation")
     private int pulsation;
@@ -39,12 +42,13 @@ public class Parametre {
     public Parametre() {
     }
 
-    public Parametre(int id, double poids, double temperature, double tension, int pulsation,
+    public Parametre(int id, double poids, double temperature, double tension_val1, double tension_val2, int pulsation,
             Consultation consultation) {
         this.id = id;
         this.poids = poids;
         this.temperature = temperature;
-        this.tension = tension;
+        this.tension_val1 = tension_val1;
+        this.tension_val2 = tension_val2;
         this.pulsation = pulsation;
         this.consultation = consultation;
     }
@@ -73,12 +77,20 @@ public class Parametre {
         this.temperature = temperature;
     }
 
-    public double getTension() {
-        return tension;
+    public double getTension_val1() {
+        return tension_val1;
     }
 
-    public void setTension(double tension) {
-        this.tension = tension;
+    public void setTension_val1(double tension_val1) {
+        this.tension_val1 = tension_val1;
+    }
+
+    public double getTension_val2() {
+        return tension_val2;
+    }
+
+    public void setTension_val2(double tension_val2) {
+        this.tension_val2 = tension_val2;
     }
 
     public int getPulsation() {
