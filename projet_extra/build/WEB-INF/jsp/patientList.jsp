@@ -11,7 +11,10 @@
     <body>
         <div class="container">
             <div class="topbar">
-                <a class="btn" href="${pageContext.request.contextPath}/patientForm">Nouveau patient</a>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <a class="btn" href="${pageContext.request.contextPath}/patientForm">Nouveau patient</a>
+                    <a class="btn" href="${pageContext.request.contextPath}/consultationForm">Nouvelle consultation</a>
+                </div>
                 <h1>Liste des patients</h1>
                 <table border="1">
                     <tr>
@@ -27,14 +30,14 @@
                     </tr>
                     <c:forEach var="patient" items="${patients}">
                         <tr>
-                                <td><a href="${pageContext.request.contextPath}/fichePatient?id=${patient.id}"> ${patient.nom}</a></td> 
-                                <td>${patient.prenom}</td>
-                                <td>${patient.dateDeNaissance}</td>
-                                <td>${patient.lieuDeNaissance}</td>
-                                <td>${patient.sexe.libelle}</td>
-                                <td>${patient.nationalite}</td>
-                                <td>${patient.telephone}</td>
-                                <td>${patient.adresse}</td>
+                            <td><a href="${pageContext.request.contextPath}/fichePatient?id=${patient.id}"> ${patient.nom}</a></td>
+                            <td>${patient.prenom}</td>
+                            <td>${patient.dateDeNaissance}</td>
+                            <td>${patient.lieuDeNaissance}</td>
+                            <td>${patient.sexe.libelle}</td>
+                            <td>${patient.nationalite}</td>
+                            <td>${patient.telephone}</td>
+                            <td>${patient.adresse}</td>
                             <td>
                                 <a class="btn btn-edit" href="${pageContext.request.contextPath}/editPatient?id=${patient.id}">Edit</a>
                                 <a class="btn btn-delete" href="${pageContext.request.contextPath}/deletePatient?id=${patient.id}">Delete</a>
